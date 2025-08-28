@@ -1,15 +1,20 @@
  const express = require('express')
  const app = express()
+ require('dotenv').config()
  const mongoose=require('mongoose')
  const Book =require('./models/books')
- const PORT = 5001
+ const PORT =process.env.PORT || 5001
+ const mongo=process.env.MONGO_URI
+ 
+// const PORT = 5001
  // for cors we first need to write in terminal npm i cors 
  //cors is used to bridge the gap between the frontend and backend as our backend is running on 5001 and frontend in 5173
 const cors= require('cors')
+
  //middleware
  app.use(express.json())
 app.use(cors())
- mongoose.connect("mongodb://127.0.0.1:27017/newBook")
+ mongoose.connect(mongo)
     .then(()=>console.log("DB connected"))
     .catch((err)=>console.error(err))
 
