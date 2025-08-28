@@ -10,7 +10,7 @@ export default function Create(){
     year :""
   })
   const navigate=useNavigate()
-  const API_URL ="http://localhost:5001/books"
+  const API_URL ="https://books-1-w15n.onrender.com/books"
   const handleSubmit=async(e)=>{
     e.preventDefault()
     await axios.post(API_URL,formData)
